@@ -46,11 +46,16 @@
 //!
 use core::fmt::Debug;
 use std::error::Error;
+#[cfg(feature = "serde_errors")]
+use std::fmt::Display;
 
 use http::{header::CONTENT_TYPE, Response, StatusCode};
 use snafu::{whatever, Backtrace, Snafu};
 
 pub type HttpResult<A> = std::result::Result<A, HttpWhatever>;
+
+#[cfg(feature = "serde_errors")]
+use serde::{ser::Error as SerError,de::Error as DeserError};
 
 ///
 /// A macro to help format the standard message strings used by this
@@ -246,6 +251,20 @@ impl HttpWhatever {
     pub fn new(message: impl std::fmt::Display) -> Self {
         let err_gen = |message| -> HttpResult<()> { whatever!("{message}") };
         err_gen(message).unwrap_err()
+    }
+}
+
+#[cfg(feature = "serde_errors")]
+impl SerError for HttpWhatever {
+    fn custom<T>(msg:T) -> Self where T:Display {
+        HttpWhatever::new(msg)
+    }
+}
+
+#[cfg(feature = "serde_errors")]
+impl DeserError for HttpWhatever {
+    fn custom<T>(msg:T) -> Self where T:Display {
+        HttpWhatever::new(msg)
     }
 }
 

@@ -18,6 +18,10 @@ To that end, this allows you to use the "whatever..." context features from
 [`snafu`](https://github.com/shepmaster/snafu) while still categorizing your errors and avoiding the boilerplate 
 of creating error HTTP responses from those errors.
 
+# Features
+The non-default feature `serde_errors` makes `HttpWhatever` compatible with Serde
+serilzer and deserializer errors.
+
 # Examples
 
 ## Basic use ala snafu::Whatever.
