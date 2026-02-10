@@ -17,5 +17,5 @@ serde_errors = ["serde"]
 
 [dependencies]
 http = "1"
-snafu = "0.8"
+snafu = "0.9"
 serde = { version = "1" , optional = true }

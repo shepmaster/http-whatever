@@ -96,7 +96,6 @@ macro_rules! http_err {
 #[snafu(display("{}", self.display()))]
 pub struct HttpWhatever {
     #[snafu(source(from(Box<dyn std::error::Error + Send + Sync>, Some)))]
-    #[snafu(provide(false))]
     source: Option<Box<dyn std::error::Error + Send + Sync>>,
     message: String,
     backtrace: Backtrace,
